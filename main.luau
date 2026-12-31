@@ -1,7 +1,6 @@
 --!native
 --!optimize 2
 --!divine-intellect
--- https://discord.gg/wx4ThpAsmw
 
 local function string_find(s, pattern, init)
 	return string.find(s, pattern, init, true)
@@ -64,7 +63,7 @@ do
 	local filename = "StreamBuffer"
 
 	StreamBuffer = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/rbxlx/SomeHub/main/" .. filename .. ".luau", true),
+		game:HttpGet("https://raw.githubusercontent.com/icyy0779/extools/main/helpers/" .. filename .. ".luau", true),
 		filename
 	)()
 end
@@ -75,7 +74,7 @@ do
 
 	local finder
 	finder, global_container = loadstring(
-		game:HttpGet("https://raw.githubusercontent.com/rbxlx/SomeHub/main/" .. filename .. ".luau", true),
+		game:HttpGet("https://raw.githubusercontent.com/icyy0779/extools/main/helpers/" .. filename .. ".luau", true),
 		filename
 	)()
 
@@ -143,14 +142,14 @@ local cachedPlaceName = USSI.PlaceName
 local FULL_VERSION
 
 if not pcall(function()
-	FULL_VERSION = version()
-end) then
-	if not pcall(function()
-		FULL_VERSION = settings():GetService("DebugSettings").RobloxVersion
+		FULL_VERSION = version()
 	end) then
-		if not pcall(function()
-			FULL_VERSION = service.RunService:GetRobloxVersion()
+	if not pcall(function()
+			FULL_VERSION = settings():GetService("DebugSettings").RobloxVersion
 		end) then
+		if not pcall(function()
+				FULL_VERSION = service.RunService:GetRobloxVersion()
+			end) then
 			FULL_VERSION = "UNKNOWN"
 		end
 	end
@@ -1587,7 +1586,7 @@ XML_Encoders = {
 			.. "</R21><R22>"
 			.. R22
 			.. "</R22>",
-			"CoordinateFrame"
+		"CoordinateFrame"
 	end,
 
 	Color3 = function(raw)
@@ -1673,7 +1672,7 @@ XML_Encoders = {
 		local CustomPhysics = "<CustomPhysics>" .. XML_Encoders.bool(raw and true or false) .. "</CustomPhysics>"
 
 		return raw
-				and CustomPhysics .. "<Density>" .. raw.Density .. "</Density><Friction>" .. raw.Friction .. "</Friction><Elasticity>" .. raw.Elasticity .. "</Elasticity><FrictionWeight>" .. raw.FrictionWeight .. "</FrictionWeight><ElasticityWeight>" .. raw.ElasticityWeight .. "</ElasticityWeight><AcousticAbsorption>" .. raw.AcousticAbsorption .. "</AcousticAbsorption>"
+			and CustomPhysics .. "<Density>" .. raw.Density .. "</Density><Friction>" .. raw.Friction .. "</Friction><Elasticity>" .. raw.Elasticity .. "</Elasticity><FrictionWeight>" .. raw.FrictionWeight .. "</FrictionWeight><ElasticityWeight>" .. raw.ElasticityWeight .. "</ElasticityWeight><AcousticAbsorption>" .. raw.AcousticAbsorption .. "</AcousticAbsorption>"
 			or CustomPhysics
 	end,
 	ProtectedString = function(raw)
@@ -2161,12 +2160,7 @@ do
 
 		return buffer.tostring(bytes)
 	end
-
-	--[[
-		For more info:
-		- https://github.com/luau/UniversalSynSaveInstance/blob/main/Tools/NotScriptable-Related/Potentially%20Missing%20Properties%20Dumper/Potentially%20Missing%20Properties%20Dumper.luau
-		- https://github.com/luau/UniversalSynSaveInstance/blob/main/Tools/NotScriptable-Related/NotScriptable%20Dumper/NotScriptable%20Dumper.py
-		]]
+	
 	local NotScriptableFixes = {
 		Instance = {
 			AttributesSerialize = function(instance)
@@ -3542,7 +3536,7 @@ do
 									preferredDescriptorProp == nil
 									or (
 										preferredDescriptorProp.MemberType == "Property"
-										and ValueType_Name ~= preferredDescriptorProp.ValueType
+											and ValueType_Name ~= preferredDescriptorProp.ValueType
 									)
 								then -- For ex. (if they were notscriptable) CollisionGroupId (int) -> CollisionGroup (string)
 									PreferredDescriptorName = nil
@@ -3594,26 +3588,26 @@ do
 							local accessFunc = PreferredDescriptorName
 								and (
 									preferredDescriptorProp.MemberType == "Property"
-										and function(instance)
-											return instance[PreferredDescriptorName]
-										end
+									and function(instance)
+										return instance[PreferredDescriptorName]
+									end
 									or function(instance) -- Assume MemberType is "Function"
 										return instance[PreferredDescriptorName](instance)
 									end
 								)
 
 							Property.Fallback = NotScriptableFix
-									and (type(NotScriptableFix) == "function" and NotScriptableFix or accessFunc and function(
-										instance
-									)
-										local o, r = pcall(accessFunc, instance)
-										if o then
-											return r
-										end
-										return instance[NotScriptableFix]
-									end or function(instance)
-										return instance[NotScriptableFix]
-									end)
+								and (type(NotScriptableFix) == "function" and NotScriptableFix or accessFunc and function(
+									instance
+								)
+								local o, r = pcall(accessFunc, instance)
+								if o then
+									return r
+								end
+								return instance[NotScriptableFix]
+							end or function(instance)
+								return instance[NotScriptableFix]
+							end)
 								or accessFunc
 
 							ClassProperties[ClassProperties_size] = Property
@@ -3776,18 +3770,6 @@ end
 --[=[
 	@function synsaveinstance
 	Save the current place, one [Instance], or a group of [Instance]s. Example:
-	```lua
-	local Params = {
-		RepoURL = "https://raw.githubusercontent.com/luau/UniversalSynSaveInstance/main/",
-		SSI = "saveinstance",
-	}
-
-	local synsaveinstance = loadstring(game:HttpGet(Params.RepoURL .. Params.SSI .. ".luau", true), Params.SSI)()
-
-	local SaveInstanceOptions = { SafeMode = true, DecompileTimeout = 15, SaveBytecode = true }
-
-	synsaveinstance(SaveInstanceOptions)
-	```
 
 	You can pass any number of arguments, in any order:
 	```lua
@@ -4995,11 +4977,11 @@ local function synsaveinstance(...)
 			assetSourceBlock = "--[" .. eq .. "[\n" .. recoveredSource .. "\n]" .. eq .. "]\n\n"
 		end
 
-		value = "-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw\n\n"
-			.. (hasLinkedSource and "-- Original Source: https://assetdelivery.roblox.com/v1/asset/?" .. (linkedKey and string.find(
+		value =
+			 (hasLinkedSource and "-- Original Source: https://assetdelivery.roblox.com/v1/asset/?" .. (linkedKey and string.find(
 				linkedKey,
 				"%a"
-			) and "hash" or "id") .. "=" .. (linkedKey or linkedSourceRaw) .. "\n\n" or "")
+				) and "hash" or "id") .. "=" .. (linkedKey or linkedSourceRaw) .. "\n\n" or "")
 			.. (recoveredAssetId and "-- Original SourceAssetId: https://assetdelivery.roblox.com/v1/asset/?id=" .. recoveredAssetId .. "\n\n" or "")
 			.. (recoveredAssetId and "-- ! Source from the asset above; the game may have edited it since.\n\n" or "")
 			.. assetSourceBlock
@@ -5566,9 +5548,9 @@ local function synsaveinstance(...)
 		end
 
 		local compress = CompressionMode == "zstd"
-				and function(raw)
-					return zstdcompress(raw, CompressionLevel)
-				end
+			and function(raw)
+				return zstdcompress(raw, CompressionLevel)
+			end
 			or CompressionMode == "lz4" and lz4compress
 			or nil
 
@@ -6291,7 +6273,7 @@ local function synsaveinstance(...)
 
 				return table.concat({
 					"--[[\n",
-					"\t\tThank you for using UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw\n\n",
+					"\t\tThank you for using UniversalSynSaveInstance\n\n",
 					recoveredNote,
 					flattenedNote,
 					ghpFailureHeader,
